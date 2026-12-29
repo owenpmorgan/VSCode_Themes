@@ -1,0 +1,300 @@
+// =============================================================================
+//  RETRO VHDL: grey-console colour theme (VHDL only)
+//  ---------------------------------------------------------------------------
+//  Three sections:
+//    1. colors               the VS Code window (sidebar, tabs, status bar...)
+//    2. semanticTokenColors  every NAME in VHDL (signals, entities, types...)
+//    3. tokenColors          everything else (keywords, comments, literals...)
+//
+//  VHDL LS colours names itself (section 2), and that always wins over
+//  section 3. So a word you named is set in section 2; a word or symbol from
+//  the language is set in section 3. Together they cover all VHDL text.
+//
+//  Check any word: Cmd+Shift+P -> "Developer: Inspect Editor Tokens and Scopes".
+//  "semantic token type: X" means edit X:vhdl in section 2; otherwise the
+//  "foreground" line names the section-3 rule.
+//
+//  Other languages get plain default colours from this theme.
+// =============================================================================
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Retro VHDL",
+  "type": "light",
+  "semanticHighlighting": true,
+
+  // ===========================================================================
+  // 1. WINDOW COLOURS
+  // Full list: https://code.visualstudio.com/api/references/theme-color
+  // ===========================================================================
+  "colors": {
+    // --- Base ---
+    "foreground": "#141418",
+    "focusBorder": "#163a8c90",
+    "selection.background": "#163a8c40",
+    "errorForeground": "#940014",
+    "descriptionForeground": "#3c3c44",
+    "icon.foreground": "#2a2a2f",
+    "widget.shadow": "#00000040",
+
+    // --- Editor ---
+    "editor.background": "#ADADAD",
+    "editor.foreground": "#141418",
+    "editorLineNumber.foreground": "#6c6c67",
+    "editorLineNumber.activeForeground": "#141418",
+    "editorCursor.foreground": "#7c0a1c",
+    "editor.selectionBackground": "#163a8c38",
+    "editor.inactiveSelectionBackground": "#163a8c1f",
+    "editor.selectionHighlightBackground": "#163a8c22",
+    "editor.wordHighlightBackground": "#6c125822",
+    "editor.wordHighlightStrongBackground": "#6c125838",
+    "editor.findMatchBackground": "#ffd25ecc",
+    "editor.findMatchHighlightBackground": "#ffd25e66",
+    "editor.lineHighlightBackground": "#b3b3ad",
+    "editor.lineHighlightBorder": "#00000000",
+    "editor.rangeHighlightBackground": "#ffffff20",
+    "editorWhitespace.foreground": "#8c8c87",
+    "editorIndentGuide.background1": "#96968f",
+    "editorIndentGuide.activeBackground1": "#5c5c57",
+    "editorRuler.foreground": "#96968f",
+    "editorBracketMatch.background": "#ffd25e66",
+    "editorBracketMatch.border": "#55380090",
+    "editorBracketHighlight.foreground1": "#7c0a1c",
+    "editorBracketHighlight.foreground2": "#044535",
+    "editorBracketHighlight.foreground3": "#163a8c",
+    "editorBracketHighlight.foreground4": "#6c1258",
+    "editorBracketHighlight.foreground5": "#553800",
+    "editorBracketHighlight.foreground6": "#722800",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#940014",
+    "editorError.foreground": "#940014",
+    "editorWarning.foreground": "#7a5000",
+    "editorInfo.foreground": "#163a8c",
+    "editorHint.foreground": "#044535",
+    "editorGutter.background": "#a8a8a2",
+    "editorGutter.addedBackground": "#0a6a4c",
+    "editorGutter.modifiedBackground": "#163a8c",
+    "editorGutter.deletedBackground": "#940014",
+    "editorOverviewRuler.border": "#00000000",
+    "editorCodeLens.foreground": "#4a4a52",
+    "editorInlayHint.foreground": "#3c3c44",
+    "editorInlayHint.background": "#9a9a94",
+
+    // --- Editor widgets (hover, suggest, find) ---
+    "editorWidget.background": "#bcbcb6",
+    "editorWidget.border": "#7c7c77",
+    "editorHoverWidget.background": "#bcbcb6",
+    "editorHoverWidget.border": "#7c7c77",
+    "editorSuggestWidget.background": "#bcbcb6",
+    "editorSuggestWidget.border": "#7c7c77",
+    "editorSuggestWidget.foreground": "#141418",
+    "editorSuggestWidget.selectedBackground": "#9a9a94",
+    "editorSuggestWidget.highlightForeground": "#7c0a1c",
+
+    // --- Activity bar (far-left icon strip): darker plastic ---
+    "activityBar.background": "#86867f",
+    "activityBar.foreground": "#141418",
+    "activityBar.inactiveForeground": "#3c3c44",
+    "activityBar.activeBorder": "#7c0a1c",
+    "activityBar.border": "#00000000",
+    "activityBarBadge.background": "#7c0a1c",
+    "activityBarBadge.foreground": "#ffffff",
+
+    // --- Side bar (explorer etc.) ---
+    "sideBar.background": "#9a9a94",
+    "sideBar.foreground": "#1e1e26",
+    "sideBar.border": "#7c7c77",
+    "sideBarTitle.foreground": "#141418",
+    "sideBarSectionHeader.background": "#8f8f89",
+    "sideBarSectionHeader.foreground": "#141418",
+
+    // --- Lists & trees ---
+    "list.activeSelectionBackground": "#7c7c77",
+    "list.activeSelectionForeground": "#ffffff",
+    "list.inactiveSelectionBackground": "#8a8a84",
+    "list.hoverBackground": "#8f8f89",
+    "list.highlightForeground": "#7c0a1c",
+    "list.errorForeground": "#940014",
+    "list.warningForeground": "#6a4400",
+
+    // --- Tabs & editor groups ---
+    "editorGroupHeader.tabsBackground": "#86867f",
+    "editorGroup.border": "#7c7c77",
+    "tab.activeBackground": "#a8a8a2",
+    "tab.activeForeground": "#141418",
+    "tab.activeBorderTop": "#7c0a1c",
+    "tab.inactiveBackground": "#8f8f89",
+    "tab.inactiveForeground": "#2e2e36",
+    "tab.border": "#7c7c77",
+    "breadcrumb.foreground": "#3c3c44",
+    "breadcrumb.focusForeground": "#141418",
+    "breadcrumb.background": "#a8a8a2",
+
+    // --- Title bar: light console plastic ---
+    "titleBar.activeBackground": "#c4c4bd",
+    "titleBar.activeForeground": "#1e1e26",
+    "titleBar.inactiveBackground": "#b4b4ad",
+    "titleBar.inactiveForeground": "#4a4a52",
+    "titleBar.border": "#7c7c77",
+
+    // --- Status bar: dark plastic ---
+    "statusBar.background": "#2a2a2f",
+    "statusBar.foreground": "#d8d6cf",
+    "statusBar.border": "#00000000",
+    "statusBar.debuggingBackground": "#722800",
+    "statusBar.debuggingForeground": "#ffffff",
+    "statusBar.noFolderBackground": "#2a2a2f",
+    "statusBarItem.hoverBackground": "#3c3c44",
+    "statusBarItem.remoteBackground": "#7c0a1c",
+    "statusBarItem.remoteForeground": "#ffffff",
+
+    // --- Panel (problems, output, terminal frame) ---
+    "panel.background": "#9a9a94",
+    "panel.border": "#7c7c77",
+    "panelTitle.activeBorder": "#7c0a1c",
+    "panelTitle.activeForeground": "#141418",
+    "panelTitle.inactiveForeground": "#3c3c44",
+
+    // --- Inputs, buttons, dropdowns ---
+    "input.background": "#c4c4bd",
+    "input.foreground": "#141418",
+    "input.border": "#7c7c77",
+    "input.placeholderForeground": "#5c5c57",
+    "inputOption.activeBorder": "#163a8c",
+    "button.background": "#163a8c",
+    "button.foreground": "#ffffff",
+    "button.hoverBackground": "#1f4aa8",
+    "dropdown.background": "#c4c4bd",
+    "dropdown.border": "#7c7c77",
+    "badge.background": "#163a8c",
+    "badge.foreground": "#ffffff",
+    "scrollbarSlider.background": "#2a2a2f30",
+    "scrollbarSlider.hoverBackground": "#2a2a2f50",
+    "scrollbarSlider.activeBackground": "#2a2a2f70",
+    "progressBar.background": "#7c0a1c",
+
+    // --- Command palette / quick input ---
+    "quickInput.background": "#bcbcb6",
+    "quickInput.foreground": "#141418",
+    "quickInputList.focusBackground": "#9a9a94",
+
+    // --- Git decorations ---
+    "gitDecoration.addedResourceForeground": "#044535",
+    "gitDecoration.modifiedResourceForeground": "#163a8c",
+    "gitDecoration.deletedResourceForeground": "#940014",
+    "gitDecoration.untrackedResourceForeground": "#6c1258",
+    "gitDecoration.ignoredResourceForeground": "#5c5c57",
+    "gitDecoration.conflictingResourceForeground": "#722800",
+
+    // --- Diff editor ---
+    "diffEditor.insertedTextBackground": "#0a6a4c30",
+    "diffEditor.removedTextBackground": "#94001430",
+
+    // --- Integrated terminal: a dark CRT TV set into the grey ---
+    "terminal.background": "#1c1c21",
+    "terminal.foreground": "#d8d6cf",
+    "terminalCursor.foreground": "#ffd25e",
+    "terminal.selectionBackground": "#7fb0ff40",
+    "terminal.ansiBlack": "#1c1c21",
+    "terminal.ansiRed": "#ff5c6c",
+    "terminal.ansiGreen": "#3fd9a6",
+    "terminal.ansiYellow": "#ffd25e",
+    "terminal.ansiBlue": "#7fb0ff",
+    "terminal.ansiMagenta": "#f29bd4",
+    "terminal.ansiCyan": "#6fe3e0",
+    "terminal.ansiWhite": "#d8d6cf",
+    "terminal.ansiBrightBlack": "#5c5f70",
+    "terminal.ansiBrightRed": "#ff8592",
+    "terminal.ansiBrightGreen": "#7befc8",
+    "terminal.ansiBrightYellow": "#ffe395",
+    "terminal.ansiBrightBlue": "#a8c9ff",
+    "terminal.ansiBrightMagenta": "#f8c0e5",
+    "terminal.ansiBrightCyan": "#a5f0ee",
+    "terminal.ansiBrightWhite": "#ffffff"
+  },
+
+  // ===========================================================================
+  // 2. NAMES: from VHDL LS. These are the only types it sends; the examples
+  //    are what it actually reported for samples/sample.vhd.
+  // ===========================================================================
+  "semanticTokenColors": {
+    "namespace:vhdl":         { "foreground": "#da2e0c", "fontStyle": "italic" }, // entity & architecture names, packages, libraries (ieee, work), process/generate labels
+    "class:vhdl":             { "foreground": "#043745", "fontStyle": "bold" },   // component names, instance labels (u_sub)
+    "type:vhdl":              "#253165",   // integer, natural, unsigned, std_logic_vector, time, your subtypes
+    "enum:vhdl":              "#67edff",   // enumerated types: std_logic, state_t
+    "enumMember:vhdl":        "#061824",   // enum values: IDLE, RUN, DONE, failure, true/false
+    "struct:vhdl":            "#0a4a52",   // record types
+    "property:vhdl":          "#5ec251",   // record fields (rec.field)
+    "variable:vhdl":          "#e0cf92",   // signals, ports, variables (clk, cnt, count)
+    "variable.readonly:vhdl": "#000000",   // constants, generics, for-loop index, units like ns
+    "parameter:vhdl":         "#00439c",   // function/procedure arguments
+    "function:vhdl":          "#a12fca"    // functions (rising_edge, to_unsigned, yours) AND operators that
+                                           // resolve to a function: + - = > and or xor not
+  },
+
+  // ===========================================================================
+  // 3. LANGUAGE TEXT: grammar-based. Keyword groups come from this extension's
+  //    syntaxes/vhdl-keywords.injection.json; move words between groups there
+  //    (then reload the window).
+  // ===========================================================================
+  "tokenColors": [
+    {
+      "name": "1. Plain text & punctuation  ( ) ; : ,  (and names before VHDL LS has started)",
+      "scope": "source.vhdl",
+      "settings": { "foreground": "#2eb968" }
+    },
+    {
+      "name": "2. Comments  -- and /* */",
+      "scope": ["source.vhdl comment", "source.vhdl punctuation.definition.comment"],
+      "settings": { "foreground": "#343a52", "fontStyle": "italic" }
+    },
+    {
+      "name": "3. Keywords: structure  library use entity architecture package component is of begin end process function procedure generate",
+      "scope": ["keyword.structure.vhdl", "keyword.control.language.vhdl"],
+      "settings": { "foreground": "#30659d", "fontStyle": "bold" }
+    },
+    {
+      "name": "4. Keywords: control flow  if then elsif else case when others for while loop exit next return null wait until after select with",
+      "scope": ["keyword.control.flow.vhdl", "keyword.control.language.case.vhdl"],
+      "settings": { "foreground": "#419c37" }
+    },
+    {
+      "name": "5. Keywords: declarations  signal variable constant type subtype alias attribute record array range downto to",
+      "scope": "keyword.declaration.vhdl",
+      "settings": { "foreground": "#e9d586" }
+    },
+    {
+      "name": "6. Keywords: ports & generics  port generic map in out inout buffer open",
+      "scope": "keyword.interface.vhdl",
+      "settings": { "foreground": "#553210", "fontStyle": "italic" }
+    },
+    {
+      "name": "7. Keywords: simulation  assert report severity transport inertial force release",
+      "scope": "keyword.simulation.vhdl",
+      "settings": { "foreground": "#722800" }
+    },
+    {
+      "name": "8. Operators  <= := => & ** /=  (+ - = and xor... usually take section 2's function colour)",
+      "scope": ["keyword.operator.vhdl", "keyword.operator.word.vhdl"],
+      "settings": { "foreground": "#1e1e26" }
+    },
+    {
+      "name": "9. Attributes  'event 'range 'length 'high",
+      "scope": "keyword.control.attributes.vhdl",
+      "settings": { "foreground": "#163a8c", "fontStyle": "italic" }
+    },
+    {
+      "name": "10. Numbers & bit-strings  42  3.14  16#FF#  x\"A5\"  b\"1010\"",
+      "scope": "source.vhdl constant.numeric",
+      "settings": { "foreground": "#722800" }
+    },
+    {
+      "name": "11. std_logic characters  '0' '1' 'Z' 'X' '-'",
+      "scope": "source.vhdl constant.numeric.quoted.single",
+      "settings": { "foreground": "#722800", "fontStyle": "bold" }
+    },
+    {
+      "name": "12. Text strings  \"G_MAX must be positive\"",
+      "scope": ["string.quoted.double.vhdl", "string.other.backslash.vhdl", "punctuation.definition.string.begin.vhdl", "punctuation.definition.string.end.vhdl"],
+      "settings": { "foreground": "#553800" }
+    }
+  ]
+}

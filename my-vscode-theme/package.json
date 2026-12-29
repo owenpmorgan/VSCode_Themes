@@ -1,0 +1,38 @@
+{
+  "name": "retro-vhdl",
+  "displayName": "Retro VHDL",
+  "description": "A retro colour theme with VHDL-aware token colours.",
+  "version": "0.0.1",
+  "publisher": "owenmorgan",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "grey",
+    "retro",
+    "vhdl"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Retro VHDL",
+        "uiTheme": "vs",
+        "path": "./themes/retro_vhdl.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "vhdl-keywords.injection",
+        "path": "./syntaxes/vhdl-keywords.injection.json",
+        "injectTo": [
+          "source.vhdl"
+        ]
+      }
+    ]
+  }
+}

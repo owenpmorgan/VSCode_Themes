@@ -1,0 +1,29 @@
+{
+  "name": "owen-oceanic",
+  "displayName": "Owen Oceanic",
+  "description": "A dark teal / ocean colour theme.",
+  "version": "0.0.2",
+  "publisher": "owen",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.43.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "oceanic",
+    "teal"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Owen-Oceanic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/Owen-Oceanic.json"
+      }
+    ]
+  }
+}

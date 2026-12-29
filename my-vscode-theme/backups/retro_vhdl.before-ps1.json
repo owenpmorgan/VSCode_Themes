@@ -1,0 +1,1101 @@
+// =============================================================================
+//  MY THEME: VS Code colour theme
+//  ---------------------------------------------------------------------------
+//  This file is JSON with comments (VS Code reads it as JSONC).
+//
+//  Sections:
+//    1. colors               -> the editor UI (sidebar, tabs, status bar...)
+//    2. semanticTokenColors  -> colours from language servers (if enabled)
+//    3. tokenColors          -> TextMate scopes (grammar-based highlighting)
+//
+//  How scope matching works: a selector matches any scope that STARTS with it,
+//  segment by segment. "keyword" matches "keyword.control.vhdl";
+//  "keyword.vhdl" does NOT match it. More specific selectors win.
+//
+//  Placeholder palette (find & replace to re-theme quickly):
+//    bg        #1e1f29    fg        #d4d4dc    comment   #6a7280
+//    keyword   #c792ea    storage   #82aaff    type      #4fd1c5
+//    function  #ffcb6b    string    #a5d6a7    number    #f78c6c
+//    operator  #89ddff    tag       #f07178    punct     #a0a8b7
+//    error     #ff5370    accent    #82aaff
+// =============================================================================
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Retro VHDL",
+  "type": "dark",
+  "semanticHighlighting": true,
+
+  // ===========================================================================
+  // 1. WORKBENCH COLOURS
+  // Full list: https://code.visualstudio.com/api/references/theme-color
+  // ===========================================================================
+  "colors": {
+    // --- Base ---
+    "foreground": "#888893",
+    "focusBorder": "#9c9ea380",
+    "selection.background": "#82aaff40",
+    "errorForeground": "#ff5370",
+    "descriptionForeground": "#a0a8b7",
+    "widget.shadow": "#00000060",
+
+    // --- Editor ---
+    "editor.background": "#8c8484",
+    "editor.foreground": "#b3b3bd",
+    "editorLineNumber.foreground": "#4a4f5c",
+    "editorLineNumber.activeForeground": "#a0a8b7",
+    "editorCursor.foreground": "#ffcc00",
+    "editor.selectionBackground": "#82aaff40",
+    "editor.inactiveSelectionBackground": "#82aaff20",
+    "editor.selectionHighlightBackground": "#82aaff25",
+    "editor.wordHighlightBackground": "#c792ea25",
+    "editor.wordHighlightStrongBackground": "#c792ea40",
+    "editor.findMatchBackground": "#ffcb6b50",
+    "editor.findMatchHighlightBackground": "#ffcb6b25",
+    "editor.lineHighlightBackground": "#262836",
+    "editor.lineHighlightBorder": "#00000000",
+    "editor.rangeHighlightBackground": "#ffffff0d",
+    "editorWhitespace.foreground": "#3a3e4a",
+    "editorIndentGuide.background1": "#2c2f3c",
+    "editorIndentGuide.activeBackground1": "#4a4f5c",
+    "editorRuler.foreground": "#2c2f3c",
+    "editorBracketMatch.background": "#89ddff25",
+    "editorBracketMatch.border": "#89ddff80",
+    "editorBracketHighlight.foreground1": "#ffcb6b",
+    "editorBracketHighlight.foreground2": "#c792ea",
+    "editorBracketHighlight.foreground3": "#82aaff",
+    "editorBracketHighlight.foreground4": "#4fd1c5",
+    "editorBracketHighlight.foreground5": "#f78c6c",
+    "editorBracketHighlight.foreground6": "#a5d6a7",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#ff5370",
+    "editorError.foreground": "#ff5370",
+    "editorWarning.foreground": "#ffcb6b",
+    "editorInfo.foreground": "#82aaff",
+    "editorHint.foreground": "#4fd1c5",
+    "editorGutter.background": "#1e1f29",
+    "editorGutter.addedBackground": "#a5d6a7",
+    "editorGutter.modifiedBackground": "#82aaff",
+    "editorGutter.deletedBackground": "#ff5370",
+    "editorOverviewRuler.border": "#00000000",
+    "editorCodeLens.foreground": "#6a7280",
+    "editorInlayHint.foreground": "#6a7280",
+    "editorInlayHint.background": "#262836",
+
+    // --- Editor widgets (hover, suggest, find) ---
+    "editorWidget.background": "#232532",
+    "editorWidget.border": "#2c2f3c",
+    "editorHoverWidget.background": "#232532",
+    "editorHoverWidget.border": "#2c2f3c",
+    "editorSuggestWidget.background": "#232532",
+    "editorSuggestWidget.border": "#2c2f3c",
+    "editorSuggestWidget.selectedBackground": "#2f3242",
+    "editorSuggestWidget.highlightForeground": "#82aaff",
+
+    // --- Activity bar (far-left icon strip) ---
+    "activityBar.background": "#191a23",
+    "activityBar.foreground": "#d4d4dc",
+    "activityBar.inactiveForeground": "#5c6270",
+    "activityBar.border": "#00000000",
+    "activityBarBadge.background": "#82aaff",
+    "activityBarBadge.foreground": "#1e1f29",
+
+    // --- Side bar (explorer etc.) ---
+    "sideBar.background": "#1b1c25",
+    "sideBar.foreground": "#a0a8b7",
+    "sideBar.border": "#00000000",
+    "sideBarTitle.foreground": "#d4d4dc",
+    "sideBarSectionHeader.background": "#1b1c25",
+    "sideBarSectionHeader.foreground": "#d4d4dc",
+
+    // --- Lists & trees ---
+    "list.activeSelectionBackground": "#2f3242",
+    "list.activeSelectionForeground": "#ffffff",
+    "list.inactiveSelectionBackground": "#262836",
+    "list.hoverBackground": "#262836",
+    "list.highlightForeground": "#82aaff",
+    "list.errorForeground": "#ff5370",
+    "list.warningForeground": "#ffcb6b",
+
+    // --- Tabs & editor groups ---
+    "editorGroupHeader.tabsBackground": "#191a23",
+    "editorGroup.border": "#2c2f3c",
+    "tab.activeBackground": "#1e1f29",
+    "tab.activeForeground": "#ffffff",
+    "tab.activeBorderTop": "#82aaff",
+    "tab.inactiveBackground": "#191a23",
+    "tab.inactiveForeground": "#6a7280",
+    "tab.border": "#00000000",
+    "breadcrumb.foreground": "#6a7280",
+    "breadcrumb.focusForeground": "#d4d4dc",
+
+    // --- Title bar ---
+    "titleBar.activeBackground": "#191a23",
+    "titleBar.activeForeground": "#a0a8b7",
+    "titleBar.inactiveBackground": "#191a23",
+    "titleBar.inactiveForeground": "#5c6270",
+
+    // --- Status bar ---
+    "statusBar.background": "#191a23",
+    "statusBar.foreground": "#a0a8b7",
+    "statusBar.border": "#00000000",
+    "statusBar.debuggingBackground": "#f78c6c",
+    "statusBar.debuggingForeground": "#1e1f29",
+    "statusBar.noFolderBackground": "#191a23",
+    "statusBarItem.remoteBackground": "#82aaff",
+    "statusBarItem.remoteForeground": "#1e1f29",
+
+    // --- Panel (terminal, problems, output) ---
+    "panel.background": "#1b1c25",
+    "panel.border": "#2c2f3c",
+    "panelTitle.activeBorder": "#82aaff",
+    "panelTitle.activeForeground": "#d4d4dc",
+    "panelTitle.inactiveForeground": "#6a7280",
+
+    // --- Inputs, buttons, dropdowns ---
+    "input.background": "#262836",
+    "input.foreground": "#d4d4dc",
+    "input.border": "#2c2f3c",
+    "input.placeholderForeground": "#5c6270",
+    "inputOption.activeBorder": "#82aaff",
+    "button.background": "#82aaff",
+    "button.foreground": "#1e1f29",
+    "button.hoverBackground": "#9bbcff",
+    "dropdown.background": "#262836",
+    "dropdown.border": "#2c2f3c",
+    "badge.background": "#82aaff",
+    "badge.foreground": "#1e1f29",
+    "scrollbarSlider.background": "#ffffff15",
+    "scrollbarSlider.hoverBackground": "#ffffff25",
+    "scrollbarSlider.activeBackground": "#ffffff35",
+    "progressBar.background": "#82aaff",
+
+    // --- Command palette / quick input ---
+    "quickInput.background": "#232532",
+    "quickInputList.focusBackground": "#2f3242",
+
+    // --- Git decorations ---
+    "gitDecoration.addedResourceForeground": "#a5d6a7",
+    "gitDecoration.modifiedResourceForeground": "#82aaff",
+    "gitDecoration.deletedResourceForeground": "#ff5370",
+    "gitDecoration.untrackedResourceForeground": "#4fd1c5",
+    "gitDecoration.ignoredResourceForeground": "#4a4f5c",
+    "gitDecoration.conflictingResourceForeground": "#f78c6c",
+
+    // --- Diff editor ---
+    "diffEditor.insertedTextBackground": "#a5d6a720",
+    "diffEditor.removedTextBackground": "#ff537020",
+
+    // --- Integrated terminal ---
+    "terminal.background": "#1b1c25",
+    "terminal.foreground": "#909095",
+    "terminalCursor.foreground": "#ffcc00",
+    "terminal.ansiBlack": "#1e1f29",
+    "terminal.ansiRed": "#ff5370",
+    "terminal.ansiGreen": "#a5d6a7",
+    "terminal.ansiYellow": "#ffcb6b",
+    "terminal.ansiBlue": "#82aaff",
+    "terminal.ansiMagenta": "#c792ea",
+    "terminal.ansiCyan": "#89ddff",
+    "terminal.ansiWhite": "#d4d4dc",
+    "terminal.ansiBrightBlack": "#4a4f5c",
+    "terminal.ansiBrightRed": "#ff7a90",
+    "terminal.ansiBrightGreen": "#c3e88d",
+    "terminal.ansiBrightYellow": "#ffe08a",
+    "terminal.ansiBrightBlue": "#9bbcff",
+    "terminal.ansiBrightMagenta": "#dcb0ff",
+    "terminal.ansiBrightCyan": "#b2ecff",
+    "terminal.ansiBrightWhite": "#ffffff"
+  },
+
+  // ===========================================================================
+  // 2. SEMANTIC TOKEN COLOURS
+  // Applied ON TOP of TextMate colours when a language server provides them
+  // (C/C++, Python/Pylance, TS, and some VHDL servers such as VHDL LS).
+  // Format: "type.modifier:language". Each can be a colour string or
+  // { "foreground", "fontStyle": "italic bold underline strikethrough" }
+  // ===========================================================================
+  "semanticTokenColors": {
+    // --- Standard token types ---
+    "namespace": "#69fced",
+    "type": "#4fd1c5",
+    "class": "#4fd1c5",
+    "enum": "#4fd1c5",
+    "interface": "#4fd1c5",
+    "struct": "#4fd1c5",
+    "typeParameter": "#4fd1c5",
+    "parameter": "#f2c6a0",
+    "variable": "#d4d4dc",
+    "property": "#b8c4e0",
+    "enumMember": "#f78c6c",
+    "event": "#f07178",
+    "function": "#ffcb6b",
+    "method": "#ffcb6b",
+    "macro": "#846697",
+    "label": "#f07178",
+    "comment": "#7a828f",
+    "string": "#a5d6a7",
+    "keyword": "#a981c4",
+    "number": "#f78c6c",
+    "regexp": "#89ddff",
+    "operator": "#89ddff",
+    "decorator": "#ffcb6b",
+
+    // --- Modifiers (combine with any type, or "*" for all) ---
+    "*.declaration": { "fontStyle": "" },
+    "*.definition": { "fontStyle": "" },
+    "*.readonly": { "foreground": "#f78c6c" },
+    "*.static": { "fontStyle": "" },
+    "*.deprecated": { "fontStyle": "strikethrough" },
+    "*.abstract": { "fontStyle": "italic" },
+    "*.async": { "fontStyle": "" },
+    "*.modification": { "fontStyle": "" },
+    "*.documentation": { "fontStyle": "" },
+    "*.defaultLibrary": { "fontStyle": "" },
+
+    // --- Common combos ---
+    "variable.readonly": "#f78c6c",
+    "variable.defaultLibrary": "#82aaff",
+    "function.defaultLibrary": "#82aaff",
+    "class.defaultLibrary": "#4fd1c5",
+    "type.defaultLibrary": "#4fd1c5",
+
+    // --- Language-specific override example ---
+    "variable:vhdl": "#d4d4dc",
+    "type:vhdl": "#4fd1c5",
+    "function:vhdl": "#ffcb6b"
+  },
+
+  // ===========================================================================
+  // 3. TEXTMATE TOKEN COLOURS
+  // Each rule: { name, scope: string | string[], settings: { foreground,
+  //              background (rarely honoured), fontStyle } }
+  // Later rules override earlier ones at equal specificity.
+  // ===========================================================================
+  "tokenColors": [
+    // -------------------------------------------------------------------------
+    // GENERIC (applies to every language)
+    // -------------------------------------------------------------------------
+
+    // --- Base text ---
+    {
+      "name": "Source / plain text",
+      "scope": ["source", "text"],
+      "settings": { "foreground": "#d4d4dc" }
+    },
+
+    // --- Comments ---
+    {
+      "name": "Comment (all)",
+      "scope": "comment",
+      "settings": { "foreground": "#bac1ce", "fontStyle": "italic" }
+    },
+    {
+      "name": "Comment: line",
+      "scope": "comment.line",
+      "settings": { "foreground": "#bac1ce", "fontStyle": "italic" }
+    },
+    {
+      "name": "Comment: block",
+      "scope": "comment.block",
+      "settings": { "foreground": "#bac1ce", "fontStyle": "italic" }
+    },
+    {
+      "name": "Comment: documentation (/** */, ///, docstrings)",
+      "scope": ["comment.block.documentation", "comment.line.documentation", "string.quoted.docstring"],
+      "settings": { "foreground": "#bac1ce", "fontStyle": "italic" }
+    },
+    {
+      "name": "Comment: doc tags (@param, \\brief)",
+      "scope": ["storage.type.class.jsdoc", "storage.type.class.doxygen", "keyword.other.documentation", "entity.name.tag.documentation"],
+      "settings": { "foreground": "#c792ea", "fontStyle": "italic" }
+    },
+    {
+      "name": "Comment: punctuation (//, --, #, /*)",
+      "scope": "punctuation.definition.comment",
+      "settings": { "foreground": "#545a68" }
+    },
+    {
+      "name": "Comment: TODO / FIXME",
+      "scope": ["comment.line.todo", "keyword.todo", "storage.type.class.todo"],
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "bold" }
+    },
+
+    // --- Strings ---
+    {
+      "name": "String (all)",
+      "scope": "string",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: double-quoted",
+      "scope": "string.quoted.double",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: single-quoted",
+      "scope": "string.quoted.single",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: triple-quoted",
+      "scope": "string.quoted.triple",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: template / interpolated",
+      "scope": ["string.template", "string.interpolated"],
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: unquoted",
+      "scope": "string.unquoted",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "String: quotes (punctuation)",
+      "scope": ["punctuation.definition.string.begin", "punctuation.definition.string.end"],
+      "settings": { "foreground": "#7fb382" }
+    },
+    {
+      "name": "String: interpolation delimiters (${ }, { } in f-strings)",
+      "scope": ["punctuation.definition.template-expression", "punctuation.section.embedded", "constant.character.format.placeholder"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "String: escape characters (\\n, \\t)",
+      "scope": "constant.character.escape",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "String: format placeholders (%d, %s, {})",
+      "scope": ["constant.other.placeholder", "constant.character.format"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "String: regular expression",
+      "scope": "string.regexp",
+      "settings": { "foreground": "#89ddff" }
+    },
+
+    // --- Constants & numbers ---
+    {
+      "name": "Constant (all)",
+      "scope": "constant",
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "Constant: numeric",
+      "scope": "constant.numeric",
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "Constant: numeric hex / binary / octal",
+      "scope": ["constant.numeric.hex", "constant.numeric.binary", "constant.numeric.octal"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "Constant: numeric suffix/prefix (0x, u, f, L)",
+      "scope": ["keyword.other.unit", "storage.type.numeric", "keyword.other.unit.suffix"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Constant: language (true, false, null, None, nullptr)",
+      "scope": "constant.language",
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "Constant: character",
+      "scope": "constant.character",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "Constant: other / user-defined",
+      "scope": ["constant.other", "variable.other.constant", "variable.other.enummember"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+
+    // --- Keywords ---
+    {
+      "name": "Keyword (all)",
+      "scope": "keyword",
+      "settings": { "foreground": "#6f12ad" }
+    },
+    {
+      "name": "Keyword: control flow (if, else, for, while, return)",
+      "scope": "keyword.control",
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Keyword: import / include / use",
+      "scope": ["keyword.control.import", "keyword.control.from", "keyword.control.export", "keyword.control.directive.include"],
+      "settings": { "foreground": "#9e71bc" }
+    },
+    {
+      "name": "Keyword: flow exceptions (try, catch, throw, raise)",
+      "scope": ["keyword.control.exception", "keyword.control.trycatch"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Keyword: preprocessor (#define, #ifdef)",
+      "scope": ["keyword.control.directive", "meta.preprocessor", "punctuation.definition.directive"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Keyword: other",
+      "scope": "keyword.other",
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Keyword: new / delete / sizeof / typeof",
+      "scope": ["keyword.operator.new", "keyword.operator.delete", "keyword.operator.sizeof", "keyword.operator.expression"],
+      "settings": { "foreground": "#c792ea" }
+    },
+
+    // --- Operators ---
+    {
+      "name": "Operator (all)",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: assignment (=, +=, :=, <=)",
+      "scope": ["keyword.operator.assignment", "keyword.operator.assignment.compound"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: arithmetic",
+      "scope": "keyword.operator.arithmetic",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: comparison / relational",
+      "scope": ["keyword.operator.comparison", "keyword.operator.relational"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: logical (&&, ||, and, or, not)",
+      "scope": "keyword.operator.logical",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: bitwise",
+      "scope": "keyword.operator.bitwise",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: ternary",
+      "scope": "keyword.operator.ternary",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Operator: word operators (in, is, instanceof)",
+      "scope": ["keyword.operator.word", "keyword.operator.logical.python"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Operator: arrow / accessor (->, =>, ::)",
+      "scope": ["keyword.operator.arrow", "punctuation.separator.pointer-access", "punctuation.separator.namespace", "punctuation.separator.scope-resolution"],
+      "settings": { "foreground": "#89ddff" }
+    },
+
+    // --- Storage (types & modifiers keywords) ---
+    {
+      "name": "Storage (all)",
+      "scope": "storage",
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Storage: type keyword (int, void, class, def, function)",
+      "scope": "storage.type",
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Storage: modifier (const, static, public, volatile)",
+      "scope": "storage.modifier",
+      "settings": { "foreground": "#82aaff", "fontStyle": "italic" }
+    },
+
+    // --- Types / classes / entities ---
+    {
+      "name": "Entity name: type (all)",
+      "scope": "entity.name.type",
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "Entity name: class / struct / enum / union",
+      "scope": ["entity.name.type.class", "entity.name.type.struct", "entity.name.type.enum", "entity.name.type.union", "entity.name.class"],
+      "settings": { "foreground": "#6df0e3" }
+    },
+    {
+      "name": "Entity name: interface / trait",
+      "scope": ["entity.name.type.interface", "entity.name.type.trait"],
+      "settings": { "foreground": "#38c3b5", "fontStyle": "italic" }
+    },
+    {
+      "name": "Entity name: namespace / module / package",
+      "scope": ["entity.name.namespace", "entity.name.type.namespace", "entity.name.type.module", "entity.name.package"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "Entity: inherited class / base class",
+      "scope": ["entity.other.inherited-class", "entity.other.attribute-name.inherited-class"],
+      "settings": { "foreground": "#4fd1c5", "fontStyle": "italic" }
+    },
+    {
+      "name": "Support: type (built-in types)",
+      "scope": ["support.type", "support.class"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "Support: primitive types",
+      "scope": ["support.type.primitive", "support.type.builtin", "storage.type.primitive", "storage.type.built-in"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Type parameter / generic",
+      "scope": ["entity.name.type.parameter", "entity.name.type.template", "storage.type.template.argument"],
+      "settings": { "foreground": "#4fd1c5", "fontStyle": "italic" }
+    },
+
+    // --- Functions ---
+    {
+      "name": "Entity name: function (definition)",
+      "scope": ["entity.name.function", "meta.function entity.name.function"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "Function call",
+      "scope": ["meta.function-call entity.name.function", "meta.function-call.generic", "variable.function"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "Method (definition & call)",
+      "scope": ["entity.name.function.member", "entity.name.function.method", "meta.method-call entity.name.function"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "Constructor / destructor",
+      "scope": ["entity.name.function.constructor", "entity.name.function.destructor"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "Support: built-in function (printf, len, print)",
+      "scope": "support.function",
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Preprocessor macro name",
+      "scope": ["entity.name.function.preprocessor", "entity.name.macro"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Decorator / annotation (@foo)",
+      "scope": ["meta.decorator", "entity.name.function.decorator", "punctuation.decorator", "storage.type.annotation"],
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "italic" }
+    },
+
+    // --- Variables ---
+    {
+      "name": "Variable (all)",
+      "scope": "variable",
+      "settings": { "foreground": "#d4d4dc" }
+    },
+    {
+      "name": "Variable: other / readwrite",
+      "scope": ["variable.other", "variable.other.readwrite"],
+      "settings": { "foreground": "#d4d4dc" }
+    },
+    {
+      "name": "Variable: parameter",
+      "scope": "variable.parameter",
+      "settings": { "foreground": "#dd9f69", "fontStyle": "italic" }
+    },
+    {
+      "name": "Variable: language (this, self, super)",
+      "scope": "variable.language",
+      "settings": { "foreground": "#8d8a8a", "fontStyle": "italic" }
+    },
+    {
+      "name": "Variable: member / property / field",
+      "scope": ["variable.other.property", "variable.other.member", "variable.other.object.property", "meta.property-name", "support.variable.property"],
+      "settings": { "foreground": "#b8c4e0" }
+    },
+    {
+      "name": "Variable: object (before the dot)",
+      "scope": "variable.other.object",
+      "settings": { "foreground": "#d4d4dc" }
+    },
+    {
+      "name": "Support: built-in variable / constant",
+      "scope": ["support.variable", "support.constant"],
+      "settings": { "foreground": "#82aaff" }
+    },
+
+    // --- Punctuation ---
+    {
+      "name": "Punctuation (all)",
+      "scope": "punctuation",
+      "settings": { "foreground": "#a0a8b7" }
+    },
+    {
+      "name": "Punctuation: terminator (;)",
+      "scope": "punctuation.terminator",
+      "settings": { "foreground": "#a0a8b7" }
+    },
+    {
+      "name": "Punctuation: separator (, .)",
+      "scope": ["punctuation.separator", "punctuation.accessor"],
+      "settings": { "foreground": "#a0a8b7" }
+    },
+    {
+      "name": "Punctuation: brackets / braces / parens",
+      "scope": ["punctuation.section", "punctuation.definition.block", "punctuation.definition.parameters", "punctuation.definition.arguments", "meta.brace"],
+      "settings": { "foreground": "#a0a8b7" }
+    },
+
+    // --- Labels ---
+    {
+      "name": "Label / goto target",
+      "scope": ["entity.name.label", "entity.name.tag.label"],
+      "settings": { "foreground": "#ef6f75" }
+    },
+
+    // --- Invalid / deprecated ---
+    {
+      "name": "Invalid",
+      "scope": ["invalid", "invalid.illegal"],
+      "settings": { "foreground": "#ff5370", "fontStyle": "underline" }
+    },
+    {
+      "name": "Deprecated",
+      "scope": "invalid.deprecated",
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "strikethrough" }
+    },
+
+    // -------------------------------------------------------------------------
+    // MARKUP: HTML / XML / JSX
+    // -------------------------------------------------------------------------
+    {
+      "name": "Tag name",
+      "scope": "entity.name.tag",
+      "settings": { "foreground": "#f37178" }
+    },
+    {
+      "name": "Tag brackets (< > </ />)",
+      "scope": ["punctuation.definition.tag", "punctuation.definition.tag.begin", "punctuation.definition.tag.end"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Attribute name",
+      "scope": "entity.other.attribute-name",
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "italic" }
+    },
+    {
+      "name": "Attribute: id / class (HTML & CSS)",
+      "scope": ["entity.other.attribute-name.id", "entity.other.attribute-name.class"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "HTML entities (&amp;)",
+      "scope": "constant.character.entity",
+      "settings": { "foreground": "#f58e6e" }
+    },
+
+    // -------------------------------------------------------------------------
+    // CSS / SCSS
+    // -------------------------------------------------------------------------
+    {
+      "name": "CSS: property name",
+      "scope": ["support.type.property-name", "support.type.property-name.css"],
+      "settings": { "foreground": "#b8c4e0" }
+    },
+    {
+      "name": "CSS: property value",
+      "scope": ["support.constant.property-value", "meta.property-value"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "CSS: colour value",
+      "scope": ["constant.other.color", "support.constant.color"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "CSS: pseudo-class / pseudo-element",
+      "scope": ["entity.other.attribute-name.pseudo-class", "entity.other.attribute-name.pseudo-element"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "CSS: at-rule (@media, @import)",
+      "scope": ["keyword.control.at-rule", "punctuation.definition.keyword"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "CSS: units (px, em, %)",
+      "scope": "keyword.other.unit",
+      "settings": { "foreground": "#c792ea" }
+    },
+
+    // -------------------------------------------------------------------------
+    // JSON / YAML / TOML / INI
+    // -------------------------------------------------------------------------
+    {
+      "name": "JSON: keys",
+      "scope": ["support.type.property-name.json", "meta.object-literal.key"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "YAML / TOML: keys",
+      "scope": ["entity.name.tag.yaml", "support.type.property-name.toml", "keyword.other.definition.ini"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "YAML: anchors / aliases",
+      "scope": ["entity.name.type.anchor.yaml", "variable.other.alias.yaml"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "TOML / INI: section headers",
+      "scope": ["entity.name.section.group-title.ini", "support.type.property-name.table.toml"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+
+    // -------------------------------------------------------------------------
+    // MARKDOWN
+    // -------------------------------------------------------------------------
+    {
+      "name": "Markdown: heading",
+      "scope": ["markup.heading", "entity.name.section.markdown", "markup.heading.setext"],
+      "settings": { "foreground": "#82aaff", "fontStyle": "bold" }
+    },
+    {
+      "name": "Markdown: heading punctuation (#)",
+      "scope": "punctuation.definition.heading.markdown",
+      "settings": { "foreground": "#545a68" }
+    },
+    {
+      "name": "Markdown: bold",
+      "scope": "markup.bold",
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "bold" }
+    },
+    {
+      "name": "Markdown: italic",
+      "scope": "markup.italic",
+      "settings": { "foreground": "#c792ea", "fontStyle": "italic" }
+    },
+    {
+      "name": "Markdown: strikethrough",
+      "scope": "markup.strikethrough",
+      "settings": { "fontStyle": "strikethrough" }
+    },
+    {
+      "name": "Markdown: inline code & fenced code",
+      "scope": ["markup.inline.raw", "markup.fenced_code", "markup.raw"],
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "Markdown: link text",
+      "scope": ["string.other.link.title", "string.other.link.description"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "Markdown: link URL",
+      "scope": ["markup.underline.link", "meta.link.inline.markdown markup.underline"],
+      "settings": { "foreground": "#6a7280", "fontStyle": "underline" }
+    },
+    {
+      "name": "Markdown: quote",
+      "scope": "markup.quote",
+      "settings": { "foreground": "#7f8a9c", "fontStyle": "italic" }
+    },
+    {
+      "name": "Markdown: list bullet",
+      "scope": ["punctuation.definition.list.begin.markdown", "beginning.punctuation.definition.list.markdown"],
+      "settings": { "foreground": "#f07178" }
+    },
+    {
+      "name": "Markdown: horizontal rule",
+      "scope": "meta.separator",
+      "settings": { "foreground": "#545a68" }
+    },
+
+    // -------------------------------------------------------------------------
+    // DIFF / GIT
+    // -------------------------------------------------------------------------
+    {
+      "name": "Diff: inserted",
+      "scope": "markup.inserted",
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "Diff: deleted",
+      "scope": "markup.deleted",
+      "settings": { "foreground": "#ff5370" }
+    },
+    {
+      "name": "Diff: changed",
+      "scope": "markup.changed",
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Diff: range / header",
+      "scope": ["meta.diff.range", "meta.diff.header", "meta.diff.header.from-file", "meta.diff.header.to-file"],
+      "settings": { "foreground": "#c792ea" }
+    },
+
+    // -------------------------------------------------------------------------
+    // LANGUAGE-SPECIFIC
+    // -------------------------------------------------------------------------
+
+    // ===== VHDL =====
+    // Scopes vary by extension (puorc "VHDL", TerosHDL, VHDL LS). Check yours
+    // with "Developer: Inspect Editor Tokens and Scopes" and adjust as needed.
+    // The generic rules above already catch most of it (comment.*, string.*,
+    // keyword.*, constant.numeric.*), so these are for fine-tuning.
+    {
+      "name": "VHDL: comment (-- ...)",
+      "scope": ["comment.line.double-dash.vhdl", "comment.block.vhdl"],
+      "settings": { "foreground": "#cccfd6", "fontStyle": "italic" }
+    },
+    {
+      "name": "VHDL: reserved keywords (entity, architecture, begin, end, process, signal, port...)",
+      "scope": ["keyword.language.vhdl", "keyword.other.vhdl", "keyword.control.vhdl"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "VHDL: library / use clauses",
+      "scope": ["keyword.language.library.vhdl", "keyword.other.library.vhdl", "keyword.other.use.vhdl", "entity.name.library.vhdl"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "VHDL: port direction (in, out, inout, buffer)",
+      "scope": ["keyword.other.direction.vhdl", "storage.modifier.direction.vhdl", "keyword.language.mode.vhdl"],
+      "settings": { "foreground": "#82aaff", "fontStyle": "italic" }
+    },
+    {
+      "name": "VHDL: entity name",
+      "scope": ["entity.name.type.entity.begin.vhdl", "entity.name.type.entity.end.vhdl", "entity.name.type.entity.reference.vhdl", "entity.name.type.entity.vhdl"],
+      "settings": { "foreground": "#4fd1c5", "fontStyle": "bold" }
+    },
+    {
+      "name": "VHDL: architecture name",
+      "scope": ["entity.name.type.architecture.begin.vhdl", "entity.name.type.architecture.end.vhdl", "entity.name.type.architecture.vhdl"],
+      "settings": { "foreground": "#4fd1c5", "fontStyle": "italic" }
+    },
+    {
+      "name": "VHDL: package / package body name",
+      "scope": ["entity.name.section.package.begin.vhdl", "entity.name.section.package.end.vhdl", "entity.name.section.package_body.begin.vhdl", "entity.name.section.package_body.end.vhdl", "entity.name.type.package.vhdl"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "VHDL: component name",
+      "scope": ["entity.name.type.component.begin.vhdl", "entity.name.type.component.end.vhdl", "entity.name.type.component.vhdl"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "VHDL: user type / subtype name",
+      "scope": ["entity.name.type.type.vhdl", "entity.name.type.subtype.vhdl", "entity.name.type.vhdl"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "VHDL: process / block / generate label",
+      "scope": ["entity.name.function.process.begin.vhdl", "entity.name.function.process.end.vhdl", "entity.name.tag.label.vhdl", "entity.name.label.vhdl", "entity.name.tag.generate.begin.vhdl", "entity.name.tag.generate.end.vhdl"],
+      "settings": { "foreground": "#f07178" }
+    },
+    {
+      "name": "VHDL: instance label (u_foo : entity work.bar)",
+      "scope": ["entity.name.section.entity_instantiation.vhdl", "entity.name.tag.instance.vhdl"],
+      "settings": { "foreground": "#f07178", "fontStyle": "italic" }
+    },
+    {
+      "name": "VHDL: function / procedure name",
+      "scope": ["entity.name.function.function.begin.vhdl", "entity.name.function.function.end.vhdl", "entity.name.function.procedure.begin.vhdl", "entity.name.function.procedure.end.vhdl", "entity.name.function.vhdl"],
+      "settings": { "foreground": "#e9b048" }
+    },
+    {
+      "name": "VHDL: IEEE types (std_logic, std_logic_vector, unsigned, signed, integer)",
+      "scope": ["support.type.std_logic.vhdl", "support.type.ieee.vhdl", "support.type.standard.vhdl", "storage.type.vhdl", "support.type.vhdl"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "VHDL: IEEE functions (rising_edge, to_unsigned, resize, conv_integer)",
+      "scope": ["support.function.std_logic.vhdl", "support.function.ieee.vhdl", "support.function.vhdl"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "VHDL: IEEE constants / std_logic literals",
+      "scope": ["support.constant.std_logic.vhdl", "support.constant.ieee.vhdl", "support.constant.vhdl"],
+      "settings": { "foreground": "#f38d6f" }
+    },
+    {
+      "name": "VHDL: attributes ('event, 'range, 'length, 'high)",
+      "scope": ["keyword.attribute.vhdl", "entity.other.attribute-name.vhdl", "support.function.attribute.vhdl", "keyword.other.attribute.vhdl"],
+      "settings": { "foreground": "#ffcb6b", "fontStyle": "italic" }
+    },
+    {
+      "name": "VHDL: character literal ('0', '1', 'Z', 'X')",
+      "scope": ["constant.character.quoted.single.vhdl", "string.quoted.single.vhdl", "constant.character.vhdl"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "VHDL: bit-string literal (x\"FF\", b\"1010\", \"0101\")",
+      "scope": ["string.quoted.double.vhdl", "constant.numeric.bitstring.vhdl", "string.other.bitstring.vhdl"],
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "VHDL: numeric literals (decimal, based 16#FF#, real)",
+      "scope": ["constant.numeric.integer.vhdl", "constant.numeric.decimal.vhdl", "constant.numeric.base.pound.number_sign.vhdl", "constant.numeric.based.vhdl", "constant.numeric.floating_point.vhdl", "constant.numeric.vhdl"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "VHDL: time units (ns, ps, us, ms)",
+      "scope": ["keyword.other.unit.vhdl", "support.constant.time.vhdl", "constant.numeric.time.vhdl"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "VHDL: boolean (true, false)",
+      "scope": ["constant.language.boolean.vhdl", "constant.language.vhdl"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+    {
+      "name": "VHDL: signal assignment (<=)",
+      "scope": ["keyword.operator.assignment.signal.vhdl", "keyword.operator.signal.vhdl"],
+      "settings": { "foreground": "#89ddff", "fontStyle": "bold" }
+    },
+    {
+      "name": "VHDL: variable assignment (:=)",
+      "scope": ["keyword.operator.assignment.variable.vhdl", "keyword.operator.variable.vhdl"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "VHDL: association (=>)",
+      "scope": ["keyword.operator.association.vhdl", "keyword.operator.arrow.vhdl"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "VHDL: word operators (and, or, xor, not, nand, nor, xnor, mod, rem, sll, srl)",
+      "scope": ["keyword.operator.logical.vhdl", "keyword.operator.word.vhdl", "keyword.operator.vhdl"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "VHDL: concatenation (&)",
+      "scope": "keyword.operator.concatenation.vhdl",
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "VHDL: signal / variable / constant names",
+      "scope": ["variable.other.signal.vhdl", "variable.other.vhdl", "variable.parameter.port.vhdl", "variable.parameter.generic.vhdl"],
+      "settings": { "foreground": "#d4d4dc" }
+    },
+    {
+      "name": "VHDL: assert / report / severity",
+      "scope": ["keyword.control.assert.vhdl", "keyword.other.report.vhdl", "keyword.other.severity.vhdl"],
+      "settings": { "foreground": "#f07178" }
+    },
+
+    // ===== Verilog / SystemVerilog (handy alongside VHDL) =====
+    {
+      "name": "Verilog: module name",
+      "scope": ["entity.name.type.module.verilog", "entity.name.type.module.systemverilog"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "Verilog: system tasks ($display, $finish)",
+      "scope": ["support.function.system.verilog", "support.function.systemverilog", "support.function.system.systemverilog"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Verilog: compiler directives (`define, `timescale)",
+      "scope": ["keyword.other.compiler.directive.verilog", "meta.preprocessor.systemverilog"],
+      "settings": { "foreground": "#c792ea" }
+    },
+
+    // ===== C / C++ =====
+    {
+      "name": "C/C++: #include path",
+      "scope": ["string.quoted.other.lt-gt.include", "string.quoted.double.include"],
+      "settings": { "foreground": "#a5d6a7" }
+    },
+    {
+      "name": "C/C++: storage types (struct, enum, typedef)",
+      "scope": ["storage.type.struct", "storage.type.enum", "storage.type.typedef", "storage.type.union"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "C/C++: pointer / reference (*, &)",
+      "scope": ["storage.modifier.pointer", "storage.modifier.reference", "keyword.operator.dereference"],
+      "settings": { "foreground": "#89ddff" }
+    },
+    {
+      "name": "C/C++: preprocessor macro defined",
+      "scope": "entity.name.function.preprocessor.c",
+      "settings": { "foreground": "#c792ea" }
+    },
+
+    // ===== Python =====
+    {
+      "name": "Python: self / cls",
+      "scope": ["variable.parameter.function.language.special.self.python", "variable.language.special.self.python", "variable.parameter.function.language.special.cls.python"],
+      "settings": { "foreground": "#f07178", "fontStyle": "italic" }
+    },
+    {
+      "name": "Python: magic methods (__init__)",
+      "scope": ["support.function.magic.python", "entity.name.function.magic.python"],
+      "settings": { "foreground": "#82aaff" }
+    },
+    {
+      "name": "Python: f-string prefix / string prefix (f, r, b)",
+      "scope": "storage.type.string.python",
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "Python: keyword arguments (foo=)",
+      "scope": "variable.parameter.function-call.python",
+      "settings": { "foreground": "#f2c6a0", "fontStyle": "italic" }
+    },
+
+    // ===== LaTeX =====
+    {
+      "name": "LaTeX: commands (\\section, \\begin)",
+      "scope": ["support.function.be.latex", "support.function.section.latex", "keyword.control.preamble.latex", "support.function.general.tex"],
+      "settings": { "foreground": "#c792ea" }
+    },
+    {
+      "name": "LaTeX: environment name (document, equation)",
+      "scope": ["variable.parameter.function.latex", "entity.name.function.environment.latex"],
+      "settings": { "foreground": "#4fd1c5" }
+    },
+    {
+      "name": "LaTeX: maths",
+      "scope": ["string.other.math", "meta.math.block", "support.class.math.block"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "LaTeX: labels / refs / cites",
+      "scope": ["constant.other.reference.label.latex", "constant.other.citation.latex"],
+      "settings": { "foreground": "#f78c6c" }
+    },
+
+    // ===== MATLAB =====
+    {
+      "name": "MATLAB: function keyword & name",
+      "scope": ["entity.name.function.matlab", "storage.type.function.matlab"],
+      "settings": { "foreground": "#ffcb6b" }
+    },
+    {
+      "name": "MATLAB: transpose operator (')",
+      "scope": "keyword.operator.transpose.matlab",
+      "settings": { "foreground": "#89ddff" }
+    },
+
+    // ===== Shell =====
+    {
+      "name": "Shell: variables ($VAR)",
+      "scope": ["variable.other.normal.shell", "variable.other.special.shell", "variable.other.positional.shell"],
+      "settings": { "foreground": "#f07178" }
+    },
+    {
+      "name": "Shell: built-in commands",
+      "scope": "support.function.builtin.shell",
+      "settings": { "foreground": "#82aaff" }
+    }
+  ]
+}

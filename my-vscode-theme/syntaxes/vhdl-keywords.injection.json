@@ -1,0 +1,57 @@
+{
+  "$comment": "Splits VHDL LS's single keyword scope into groups so the theme can colour them separately. Injected ahead (L:) of the base VHDL grammar, outside comments and strings.",
+  "scopeName": "vhdl-keywords.injection",
+  "injectionSelector": "L:source.vhdl -comment -string",
+  "patterns": [
+    {
+      "include": "#structure"
+    },
+    {
+      "include": "#control"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#interface"
+    },
+    {
+      "include": "#wordop"
+    },
+    {
+      "include": "#simulation"
+    }
+  ],
+  "repository": {
+    "structure": {
+      "comment": "Design units & blocks",
+      "match": "\\b(?i:configuration|architecture|component|procedure|postponed|protected|function|generate|context|library|package|process|entity|impure|begin|block|body|pure|end|use|all|is|of)\\b",
+      "name": "keyword.structure.vhdl"
+    },
+    "control": {
+      "comment": "Control flow",
+      "match": "\\b(?i:others|return|select|elsif|while|until|after|then|else|case|when|loop|next|exit|null|wait|with|for|if|on)\\b",
+      "name": "keyword.control.flow.vhdl"
+    },
+    "declaration": {
+      "comment": "Declarations",
+      "match": "\\b(?i:attribute|parameter|variable|constant|register|subtype|literal|private|signal|shared|record|access|downto|alias|array|units|range|group|label|file|type|view|bus|new|to)\\b",
+      "name": "keyword.declaration.vhdl"
+    },
+    "interface": {
+      "comment": "Ports, generics & port directions",
+      "match": "\\b(?i:generic|linkage|buffer|inout|port|open|map|out|in)\\b",
+      "name": "keyword.interface.vhdl"
+    },
+    "wordop": {
+      "comment": "Word operators",
+      "match": "\\b(?i:nand|xnor|and|nor|xor|not|mod|rem|abs|sll|srl|sla|sra|rol|ror|or)\\b",
+      "name": "keyword.operator.word.vhdl"
+    },
+    "simulation": {
+      "comment": "Simulation & assertions",
+      "match": "\\b(?i:disconnect|unaffected|transport|severity|inertial|guarded|default|release|assert|report|reject|force)\\b",
+      "name": "keyword.simulation.vhdl"
+    }
+  }
+}
