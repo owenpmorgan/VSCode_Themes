@@ -1,0 +1,27 @@
+{
+  "name": "my-theme",
+  "displayName": "My Theme",
+  "description": "A dark colour theme.",
+  "version": "0.0.1",
+  "publisher": "owen",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "My Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/My-Theme.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.vscode/**
+samples/**
+.gitignore
+**/*.vsix
+**/.DS_Store
+preview.sh
+backups/**
+new-theme.sh
